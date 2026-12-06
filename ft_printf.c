@@ -6,17 +6,22 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:46:47 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/06 21:22:08 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/06 21:40:35 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 //Consider: this type of helper function : receive args, type va_list
-// int print_decimal(va_list args)  (for %i, %d)
+// int print_decimal(va_list *args, int count)  (for %i, %d)
 // {
 //     int nbr;
 //     nbr = va_arg(args, int);
-//     // Print nbr ? count = putnbr_count(nbr, count); 
+//     use some sort of ft_putnbr here
 // }
+
+// int print_char(va_list *args, int);
+// char c;  c = (char)va_arg(*args, int);
+// write(1, &c, 1);
+// return (count + 1);
 
 #include <stdarg.h>
 #include "ft_printf.h"
