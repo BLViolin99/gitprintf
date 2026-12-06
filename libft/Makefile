@@ -6,12 +6,12 @@
 #    By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/22 20:27:20 by blarson           #+#    #+#              #
-#    Updated: 2026/12/02 23:39:36 by blarson          ###   ########.fr        #
+#    Updated: 2026/12/06 18:35:05 by blarson          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= libft.a
-CC			= gcc
+CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 
 SRCS		= ft_isalpha.c ft_isdigit.c ft_isalnum.c \
@@ -50,7 +50,7 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 %.o: %.c
-	$(CC) $(FLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
