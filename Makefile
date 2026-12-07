@@ -6,7 +6,7 @@
 #    By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/22 20:27:20 by blarson           #+#    #+#              #
-#    Updated: 2026/12/06 21:20:30 by blarson          ###   ########.fr        #
+#    Updated: 2026/12/07 19:47:53 by blarson          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ INCL_DIR	= includes
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= ft_printf.c
+SRCS		= ft_printf.c print_decimal.c print_char.c 
 
 OBJS		= $(SRCS:.c=.o)
 

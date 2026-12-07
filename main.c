@@ -6,11 +6,12 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:05:55 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/06 21:26:47 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:47:02 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
+#include "libftprintf.h"
+
 int	ft_printf(const char *format, ...);
 
 int	main(void)
