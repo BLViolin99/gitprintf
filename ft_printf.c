@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:46:47 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/07 23:50:28 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/08 00:00:45 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	vartype(va_list *args, char *ptr, int count)
 		if (!(*ptr == 'd' || *ptr == 'i' || *ptr == 'u'))
 			return (-1);
 	}
-	if (*ptr == 'i' || *ptr == 'd' || *ptr = 'u')
+	if (*ptr == 'i' || *ptr == 'd' || *ptr == 'u')
 		count = print_decimal(&args, &ptr, count, is_z);
 	else if (*ptr == 'c')
 		count = print_char(&args, count);
@@ -32,7 +32,7 @@ static int	vartype(va_list *args, char *ptr, int count)
 		count = print_str(args, count);
 	// else if (c == 'X' || c == 'x')
 		// count = hexprint(c, (args, HH) count)
-	return (count)
+	return (count);
 }
 
 int	ft_printf(const char *format, ...)
