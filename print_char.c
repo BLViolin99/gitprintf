@@ -6,11 +6,11 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:48:32 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/07 18:51:09 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:11:03 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
+#include "ft_printf.h"
 
 int	print_char(va_list *args, int count)
 {
@@ -18,5 +18,5 @@ int	print_char(va_list *args, int count)
 	
 	c = (char)va_arg(*args, int);
 	write(1, &c, 1);
-	return (count + 1)
+	return (count + 1);
 }

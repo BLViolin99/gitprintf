@@ -6,32 +6,56 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:46:47 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 00:00:45 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:10:47 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
+#include "ft_printf.h"
 
-static int	vartype(va_list *args, char *ptr, int count)
+static int	vartype(va_list *args, const char *ptr, int count)
 {
-	int	is_z;
-
-	is_z = 0;
-	if (*ptr == 'z')
-	{
-		ptr++;
-		is_z = 1;
-		if (!(*ptr == 'd' || *ptr == 'i' || *ptr == 'u'))
-			return (-1);
-	}
 	if (*ptr == 'i' || *ptr == 'd' || *ptr == 'u')
-		count = print_decimal(&args, &ptr, count, is_z);
+		count = print_decimal(args, ptr, count);
 	else if (*ptr == 'c')
-		count = print_char(&args, count);
+		count = print_char(args, count);
 	else if (*ptr == 's')
 		count = print_str(args, count);
-	// else if (c == 'X' || c == 'x')
-		// count = hexprint(c, (args, HH) count)
+	else if (*ptr == 'X' || *ptr == 'x' || *ptr == 'p')
+		count = print_hex(args, ptr, count);
+	else if (*ptr == '%')
+	{
+		count++;
+		ft_putchar_fd('%', 1);
+	}
+	else
+		return (-1);
+	return (count);
+}
+
+static int	check_str(va_list *args, const char *format, int count)
+{
+	int	i;
+
+	i = 0;
+	while (format[i])
+	{
+		if (format[i] == '%')
+		{
+			i++;
+			if (!format[i])
+				return (-1);
+			count = vartype(args, &format[i], count);
+			i++;
+			if (count == -1)
+				return (-1);
+		}
+		else
+		{
+			write(1, &format[i], 1);
+			count++;
+			i++;
+		}
+	}
 	return (count);
 }
 
@@ -39,24 +63,11 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		count;
-	int		i;
 
-	count = 0;
-	i = 0;
+	if (!format)
+		return (-1);
 	va_start(args, format);
-	while (format[i])
-	{
-		if (format[i] == '%')
-		{
-			i++;
-			count = vartype(&args, &format[i], count);
-			if (count == -1)
-				return (0);
-		}
-		write(1, &format[i], 1);
-		count++;
-		i++;
-	}
+	count = check_str(&args, format, 0);	
 	va_end(args);
 	return (count);
 }

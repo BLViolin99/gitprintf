@@ -4,11 +4,11 @@ _This project has been created as part of the 42 curriculum by blarson._
 
 LIBFTPRINTF is a custom C library containing files to replicate the printf function and merge with libft.h files.
 
-One of the goals of this project is to deepen understanding of variadic functions and the how to use va_list variables.
+One of the goals of this project is to deepen understanding of variadic functions and the how to use va_list variables, as well as how to handle all the specifiers (following %) for output.
 
 ## Instructions
 ### Compiling
-- Makefile will first compile libft.a and combine with libftprintf.a
+- Makefile will first compile libft.h and combine with ft_printf.h to output libftprintf.a.
  - libft.h and its Makefile exist in their own directory
  - run "make" to generate the libftprintf.a
  - run "make clean" to remove OBJECT files (.o)
@@ -17,7 +17,7 @@ One of the goals of this project is to deepen understanding of variadic function
 
  ### Content
 - libft directory with its header, C functions, and specific Makefile
- - libftprintf.h : the main header file, which will add the ft_printf function.
+ - ft_printf.h : the main header file, which will compile all the files necessary for ft_printf().
  - Makefile, contains the compile instructions and (SRCS) of .c files to compile
  - The .c files being used in ft_printf, mentioned below.
 
@@ -25,12 +25,21 @@ One of the goals of this project is to deepen understanding of variadic function
 ## The Functions
 ### Libft Functions: Please refer to README in libft.
 ### ft_printf functions:
+ - ft_printf(): the main handler for *format string and variables
+  - check_str(): increments through the user string and prints each character contained, or calls vartype() to output variables.
+ - vartype(): if a '%' is detected, it will determine which valid specifier follows it : s,c,d,i,u,x,X,p are the basic required types.
+ - if d,i, or u are found : print_decimal() is called for output, and to increase 'count'. 
+ - if x, X, or p are found : print_hex() is called for output, and to increase 'count'.
+ - if c is found: print_char() is called and 1 is added to 'count'.
+ - if s is found: print_str() is called and its length added to 'count'.
+ #### Variable 'count' is returned from ft_printf() and this represents the total number of characters that were output, thus, the variable is incremented and added to, continuously until *format reaches a null terminator ('\0'). 
+
 
 ### The Algorithm employed for ft_printf.c:
 - printf is called with a *format string, containing all text, and variable positions within the string, followed by any number and combination of arguments, represented by '...' .
-- va_list args is the "bookmark" used to process the arguments one by one, which is advanced to the NEXT argument by va_arg(args, 'size'). 'size' represents the type of variable, and is vital to directing the function how many bytes to advance to the next argument. 
-- the function moves through the string, printing out characters 1 by 1 until it encounters a '%' marker. It then determines, by the following character, which variable it is expected to output: Decimal number, Hex number, Character, String, Pointer address, by use of vartype() helper function.
-- from the vartype() helper, the output is dispersed to print_char(), print_decimal(), print_hex()
+- va_list 'args' is the declared "bookmark" used to process the arguments one by one, which is advanced to the NEXT argument by va_arg(args, 'size'). 'size' represents the type of variable, and is vital to directing the function how many bytes to advance to the next argument. Each helper 'print' function obtains 
+- the function moves through the string, printing out characters 1 by 1 until it encounters a '%' marker. vartype() then determines, by the following character, which variable it is expected to output: Decimal number, Hex number, Character, String, Pointer address(also a Hex number).
+- at this point the value of the variable is retrieved by: print_char(), print_str(), print_decimal(), or print_hex(). As each character, string, or number is printed, the 'count' increases accordingly and returns this value back to check_str() eventually. 
 
 
 

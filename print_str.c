@@ -1,24 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libftprintf.h                                      :+:      :+:    :+:   */
+/*   print_str.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 15:46:54 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/07 19:49:09 by blarson          ###   ########.fr       */
+/*   Created: 2026/12/08 08:10:53 by blarson           #+#    #+#             */
+/*   Updated: 2026/12/08 09:56:08 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_H
-# define FT_PRINTF_H
+#include "ft_printf.h"
 
-#include <stdlib.h>
-#include <stdarg.h>
-#include "libft.h"
+int	print_str(va_list *args, int count)
+{
+	char	*str;
 
-int	printf(const char *format, ...);
-int	print_char(va_list *args, int count);
-int	print_decimal(va_list *args, char *ptr, int count, int is_z);
-
-#endif
+	str = va_arg(*args, char *);
+	if (!str)
+		str = "(null)";
+	ft_putstr_fd(str, 1);
+	return (count + ft_strlen(str));
+}
