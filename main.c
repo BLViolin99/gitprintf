@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:05:55 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 13:59:33 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:05:22 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@ int	main(void)
 {
 	int	count;
 	int	test = 42;
+	int	*p;
+
+	p = &test;
 	
 	count = 0;
 	count = ft_printf("Hello testing plain string.\n");
@@ -63,6 +66,24 @@ int	main(void)
 
 	ft_printf("Hex large: %x\n", 4294967295U);
 	printf("Real hex large: %x\n\n", 4294967295U);
+
+	count = ft_printf("Pointer: %p\n", (void *)p);
+	ft_printf("My count = %d\n", count);
+	count = printf("Pointer: %p\n", (void *)p);
+	printf("Real count = %d\n\n", count);
+
+	count = ft_printf("NULL pointer: %p\n", (void *)NULL);
+	ft_printf("My count = %d\n", count);
+	count = printf("NULL pointer: %p\n", (void *)NULL);
+	printf("Real count = %d\n\n", count);
+
+		count = ft_printf("Combined: %d | %x | %X | %p\n",
+			42, 42, 42, (void *)&test);
+	ft_printf("My count = %d\n", count);
+
+	count = printf("Combined: %d | %x | %X | %p\n",
+			42, 42, 42, (void *)&test);
+	printf("Real count = %d\n\n", count);
 
 	count = ft_printf("Hello %");
 	if (count == -1)
