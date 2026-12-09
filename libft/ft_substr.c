@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:56:52 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/03 00:22:06 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:22:19 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t	i;
 	char	*dest;
 	size_t	check;
 
@@ -26,7 +25,6 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		check = ft_strlen(s + start);
 	else
 		check = len;
-	i = 0;
 	dest = malloc(sizeof(char) * check + 1);
 	if (!dest)
 		return (NULL);

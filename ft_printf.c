@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:46:47 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 13:10:47 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:43:39 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ int	ft_printf(const char *format, ...)
 	if (!format)
 		return (-1);
 	va_start(args, format);
-	count = check_str(&args, format, 0);	
+	count = check_str(&args, format, 0);
 	va_end(args);
 	return (count);
 }

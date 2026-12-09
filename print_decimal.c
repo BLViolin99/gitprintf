@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:59:06 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 13:11:06 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:45:22 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	print_decimal(va_list *args, const char *ptr, int count)
 {
 	long			nbr;
 	unsigned int	unbr;
-	
+
 	if (*ptr == 'u')
 	{
 		unbr = va_arg(*args, unsigned int);
@@ -49,5 +49,4 @@ int	print_decimal(va_list *args, const char *ptr, int count)
 		nbr = va_arg(*args, int);
 		return (print_number(nbr, count));
 	}
-	
 }

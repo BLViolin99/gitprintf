@@ -6,11 +6,12 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 07:48:33 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 13:10:46 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:44:25 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stdint.h>
 
 static int	print_hexnumb(char *base, long nbr, int count)
 {
@@ -24,7 +25,7 @@ int	print_hex(va_list *args, const char *ptr, int count)
 {
 	char	*base;
 	long	nbr;
-	
+
 	if (*ptr == 'p')
 	{
 		if (!ptr)
@@ -32,7 +33,7 @@ int	print_hex(va_list *args, const char *ptr, int count)
 		ft_putstr_fd("0x", 1);
 		count += 2;
 		base = "0123456789abcdef";
-		nbr = (unsigned long)va_arg(*args, void *);
+		nbr = (uintptr_t)va_arg(*args, void *);
 	}
 	else
 		nbr = va_arg(*args, unsigned int);

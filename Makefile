@@ -6,9 +6,11 @@
 #    By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/22 20:27:20 by blarson           #+#    #+#              #
-#    Updated: 2026/12/08 13:10:44 by blarson          ###   ########.fr        #
+#    Updated: 2026/12/09 18:32:19 by blarson          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
+-include Makefile.local
 
 NAME		= libftprintf.a
 CC			= cc

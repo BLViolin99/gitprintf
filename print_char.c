@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:48:32 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 13:11:03 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:47:12 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	print_char(va_list *args, int count)
 {
-	char c;  
-	
+	char	c;
+
 	c = (char)va_arg(*args, int);
 	write(1, &c, 1);
 	return (count + 1);
