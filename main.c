@@ -6,7 +6,7 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:05:55 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/08 14:05:22 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/10 07:35:51 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ int	main(void)
 	p = &test;
 	
 	count = 0;
-	count = ft_printf("Hello testing plain string.\n");
+	count = ft_printf("Hello %% testing plain string.\n");
 	ft_printf("Count = %i\n", count);
-	count = printf("Hello testing plain string.\n");
+	count = printf("Hello %% testing plain string.\n");
 	printf("Real count = %i\n\n", count);
 
 	count = ft_printf("String Testing: %s\n", "Hello Ridiculous World");

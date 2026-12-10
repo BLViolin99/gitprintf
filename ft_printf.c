@@ -6,11 +6,12 @@
 /*   By: blarson <blarson@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:46:47 by blarson           #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:39 by blarson          ###   ########.fr       */
+/*   Updated: 2026/12/10 07:27:19 by blarson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include "libft.h"
 
 static int	vartype(va_list *args, const char *ptr, int count)
 {
